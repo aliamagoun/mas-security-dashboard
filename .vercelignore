@@ -1,0 +1,5 @@
+# Fichiers inutiles au déploiement (api/ est déployé : fonction Python)
+*.pdf
+PROMPT.md
+mas_security/results*/llm_log.jsonl
+**/__pycache__/

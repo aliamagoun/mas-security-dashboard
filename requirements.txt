@@ -1,0 +1,1 @@
+# Aucune dépendance : mas_security et api/simulate.py n'utilisent que la bibliothèque standard.

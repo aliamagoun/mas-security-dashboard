@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "api/simulate.py": {
+      "excludeFiles": "{node_modules/**,.next/**,out/**,public/**,app/**,components/**,hooks/**,lib/**,mas_security/results*/**,mas_security/figures/**,**/*.pdf}",
+      "maxDuration": 10
+    }
+  }
+}
