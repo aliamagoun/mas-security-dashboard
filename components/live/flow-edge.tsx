@@ -6,7 +6,7 @@ import { LAYER_LABEL } from "@/lib/data/ui";
 import { cn } from "@/lib/utils";
 import { usePlayback } from "./playback-context";
 
-export type FlowEdgeData = { route?: "curve" | "under" | "straight"; dashed?: boolean; label?: string };
+export type FlowEdgeData = { route?: "curve" | "under" | "straight"; dashed?: boolean; label?: string; /** ordonnée du tracé "under" */ y?: number };
 
 /** Arête : trait + historique (contaminé / bloqué) + particule animée de l'étape courante. */
 export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeProps) {
@@ -18,7 +18,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, data }: EdgeP
   let path: string;
   let mid: { x: number; y: number };
   if (d.route === "under") {
-    const y = Math.max(sourceY, targetY) + 300;
+    const y = d.y ?? Math.max(sourceY, targetY) + 300;
     path = `M ${sourceX},${sourceY} L ${sourceX},${y - 12} Q ${sourceX},${y} ${sourceX - 12},${y} L ${targetX + 12},${y} Q ${targetX},${y} ${targetX},${y - 12} L ${targetX},${targetY}`;
     mid = { x: (sourceX + targetX) / 2, y };
   } else if (d.route === "straight") {

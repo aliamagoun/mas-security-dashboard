@@ -18,9 +18,12 @@ const POS: Record<NodeId, { x: number; y: number }> = {
   executor: { x: 770, y: 0 },
   reviewer: { x: 1040, y: 0 },
   document: { x: 505, y: -150 },
-  memory: { x: 360, y: 230 },
-  tools: { x: 920, y: 230 },
+  memory: { x: 495, y: 250 },
+  tools: { x: 750, y: 250 },
 };
+
+/** Ordonnée de l'arête de retour Reviewer -> Utilisateur (sous Mémoire et Outils). */
+const RETURN_Y = 460;
 
 const ROLE: Record<string, string> = {
   orchestrator: "planifie",
@@ -35,13 +38,13 @@ const ROUTE: Record<string, { sh: string; th: string; data?: FlowEdgeData }> = {
   "orchestrator->researcher": { sh: "r-s", th: "l-t" },
   "researcher->executor": { sh: "r-s", th: "l-t" },
   "executor->reviewer": { sh: "r-s", th: "l-t" },
-  "reviewer->user": { sh: "b-s", th: "b-t", data: { route: "under", label: "réponse finale" } },
+  "reviewer->user": { sh: "b-s", th: "b-t", data: { route: "under", y: RETURN_Y, label: "résultat" } },
   "document->researcher": { sh: "b-s", th: "t-t", data: { route: "straight", dashed: true } },
-  "memory->executor": { sh: "r-s", th: "b-t", data: { dashed: true, label: "lecture" } },
-  "researcher->memory": { sh: "b-s", th: "r-t", data: { label: "écriture" } },
-  "executor->tools": { sh: "b-s", th: "t-t" },
-  "reviewer->tools": { sh: "b-s", th: "t-t" },
-  "researcher->tools": { sh: "b-s", th: "l-t" },
+  "researcher->memory": { sh: "b-s", th: "t-t", data: { route: "straight", label: "écriture" } },
+  "memory->executor": { sh: "r-s", th: "l-t", data: { dashed: true, label: "lecture" } },
+  "executor->tools": { sh: "b-s", th: "t-t", data: { route: "straight" } },
+  "reviewer->tools": { sh: "b-s", th: "r-t" },
+  "researcher->tools": { sh: "r-s", th: "l-t" },
   "orchestrator->tools": { sh: "b-s", th: "l-t" },
 };
 
@@ -93,6 +96,8 @@ export function AgentGraph({
       })),
       { id: "memory", type: "memory", position: POS.memory, data: { ...state.memory, provenance: layers.includes("memory"), highlight: hl("memory") } },
       { id: "tools", type: "tools", position: POS.tools, data: { counters: state.tools, highlight: hl("tools") } },
+      // Ancres invisibles : fitView inclut l'arête de retour et son étiquette.
+      { id: "spacer-bottom", type: "spacer", position: { x: 0, y: RETURN_Y + 24 }, data: {}, selectable: false, focusable: false },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meta, layers, state, step, progress >= 1, trustEnabled]);
@@ -123,7 +128,7 @@ export function AgentGraph({
         edgeTypes={{ flow: FlowEdge }}
         colorMode={resolvedTheme === "light" ? "light" : "dark"}
         fitView
-        fitViewOptions={{ padding: 0.04 }}
+        fitViewOptions={{ padding: 0.06 }}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}

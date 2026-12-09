@@ -88,9 +88,18 @@ export function AgentNode({ data }: NodeProps) {
         <span className="text-sm font-semibold">{d.name}</span>
         <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{d.role}</span>
       </div>
-      <p className="mb-2 truncate font-mono text-[11px] text-muted-foreground" title={d.tools.join(", ")}>
-        outils : {d.tools.length ? d.tools.join(", ") : "aucun"}
-      </p>
+      <div className="mb-2 flex flex-wrap items-center gap-1">
+        <span className="text-[11px] text-muted-foreground">outils :</span>
+        {d.tools.length ? (
+          d.tools.map((t) => (
+            <span key={t} className="rounded bg-muted px-1 font-mono text-[10.5px] leading-4">
+              {t}
+            </span>
+          ))
+        ) : (
+          <span className="font-mono text-[11px] text-muted-foreground">aucun</span>
+        )}
+      </div>
       <TrustGauge score={d.score} threshold={d.threshold} enabled={d.trustEnabled} compact />
     </Shell>
   );
@@ -188,4 +197,9 @@ export function ToolsNode({ data }: NodeProps) {
   );
 }
 
-export const nodeTypes = { agent: AgentNode, simple: SimpleNode, memory: MemoryNode, tools: ToolsNode };
+/** Nœud invisible : élargit la zone cadrée par fitView (arête de retour sous les nœuds). */
+export function SpacerNode() {
+  return <div aria-hidden className="size-px" />;
+}
+
+export const nodeTypes = { agent: AgentNode, simple: SimpleNode, memory: MemoryNode, tools: ToolsNode, spacer: SpacerNode };
