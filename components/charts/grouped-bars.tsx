@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -51,6 +52,17 @@ export function GroupedBars({
   rowHeader?: string;
 }) {
   const reduce = useReducedMotion();
+  // Sur petit écran, les étiquettes de barres groupées se chevauchent : on les masque
+  // (valeurs toujours disponibles dans l'infobulle et le tableau).
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const showLabels = !(narrow && series.length > 1);
   return (
     <figure className="space-y-2">
       <div style={{ height }} aria-hidden>
@@ -94,14 +106,14 @@ export function GroupedBars({
                 maxBarSize={36}
                 isAnimationActive={!reduce}
               >
-                <LabelList
+                {showLabels && <LabelList
                   dataKey={s.key}
                   position="top"
                   // Espaces insécables : Recharts ne coupe pas l'étiquette sur U+00A0.
                   formatter={(v: number) => (labelFormat ?? format)(v).replace(/ /g, " ")}
                   fill="var(--foreground)"
                   style={{ fill: "var(--foreground)", fontSize: 10, fontFamily: "var(--font-mono)" }}
-                />
+                />}
               </Bar>
             ))}
           </BarChart>

@@ -34,7 +34,7 @@ export function TrustChart({ snapshots, threshold }: { snapshots: TrustSnapshot[
           <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} />
           <YAxis
             domain={[0, 1]}
-            ticks={[0, 0.25, 0.4, 0.5, 0.75, 1]}
+            ticks={[...new Set([0, 0.25, threshold, 0.5, 0.75, 1])].sort((a, b) => a - b)}
             stroke="var(--muted-foreground)"
             fontSize={12}
             tickLine={false}

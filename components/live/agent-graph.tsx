@@ -132,6 +132,8 @@ export function AgentGraph({
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}
+        edgesFocusable={false}
+        nodesFocusable={false}
         zoomOnScroll={false}
         preventScrolling={false}
         minZoom={0.3}
