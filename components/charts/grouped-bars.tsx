@@ -37,6 +37,7 @@ export function GroupedBars({
   domainMax,
   height = 280,
   caption,
+  rowHeader = "Scénario",
 }: {
   data: BarDatum[];
   series: BarSeries[];
@@ -46,6 +47,8 @@ export function GroupedBars({
   domainMax: number;
   height?: number;
   caption: string;
+  /** En-tête de la première colonne du tableau de secours. */
+  rowHeader?: string;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -54,7 +57,7 @@ export function GroupedBars({
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 22, right: 8, bottom: 0, left: -16 }} barGap={2} barCategoryGap="22%">
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={{ stroke: "var(--border)" }} />
+            <XAxis dataKey="label" interval={0} stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={{ stroke: "var(--border)" }} />
             <YAxis
               domain={[0, domainMax]}
               stroke="var(--muted-foreground)"
@@ -110,7 +113,7 @@ export function GroupedBars({
           <caption className="sr-only">{caption}</caption>
           <thead className="text-muted-foreground">
             <tr>
-              <th scope="col" className="py-1 pr-2 font-medium">Scénario</th>
+              <th scope="col" className="py-1 pr-2 font-medium">{rowHeader}</th>
               {series.map((s) => (
                 <th key={s.key} scope="col" className="py-1 pr-2 text-right font-medium">
                   {s.name}

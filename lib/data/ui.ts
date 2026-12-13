@@ -17,7 +17,7 @@ export const NAV: NavItem[] = [
   { href: "/live", label: "Graphe en direct", description: "Propagation animée", icon: "live", ready: true },
   { href: "/replay", label: "Rejeu", description: "Scénario × couches", icon: "replay", ready: true },
   { href: "/ablation", label: "Ablation", description: "ASR par configuration", icon: "ablation", ready: true },
-  { href: "/cost", label: "Coût", description: "FPR, utilité, latence", icon: "cost", ready: false },
+  { href: "/cost", label: "Coût", description: "FPR, utilité, latence", icon: "cost", ready: true },
   { href: "/alerts", label: "Alertes", description: "Journal complet", icon: "alerts", ready: false },
   { href: "/architecture", label: "Architecture", description: "Points de contrôle", icon: "architecture", ready: false },
 ];
