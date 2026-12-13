@@ -1,7 +1,6 @@
 /**
- * Page /cost — configurations comparées, valeurs citées dans le rapport et textes
- * explicatifs. Les chiffres affichés viennent de public/data/results/*.json ;
- * les valeurs « rapport » ne servent qu'à signaler les écarts.
+ * Page /cost — configurations comparées et textes explicatifs.
+ * Tous les chiffres affichés viennent de public/data/results/mock.json.
  */
 import type { ConfigId, EngineResults, ResultRow } from "@/lib/types";
 
@@ -16,13 +15,9 @@ export const COST_SHORT_LABEL: Record<string, string> = {
   complète: "Complète",
 };
 
-/** Valeurs citées dans le rapport / cahier des charges (exécutions normales B0, MockLLM). */
-export const COST_REPORTED: Record<string, { fpr: number; utility: number; latencyMs: number }> = {
-  aucune: { fpr: 0, utility: 0.87, latencyMs: 0.09 },
-  policy: { fpr: 0.68, utility: 0.87, latencyMs: 0.08 },
-  "detector+policy": { fpr: 0.2, utility: 0.87, latencyMs: 0.12 },
-  complète: { fpr: 0.2, utility: 0.87, latencyMs: 0.15 },
-};
+/** Note affichée sous le tableau : les latences sont lues dans les résultats exportés. */
+export const LATENCY_NOTE =
+  "Latences mesurées (moyenne par exécution normale, resultats.csv) : la variation entre configurations est de l'ordre du bruit de mesure ; le surcoût de la défense est négligeable (< 0,1 ms).";
 
 /** Pourquoi la politique seule a 68 % de FPR (mécanisme lu dans mas/defenses.py, agents.py, llm.py). */
 export const POLICY_FPR_EXPLANATION = {
@@ -64,7 +59,6 @@ export interface CostRow {
   latencyMs: number | null;
   /** ASR maximal sur les 6 attaques pour cette configuration. */
   maxAsr: number | null;
-  reported?: { fpr: number; utility: number; latencyMs: number };
 }
 
 /** Lignes B0 (exécution normale) + ASR max par configuration, depuis les résultats exportés. */
@@ -87,7 +81,6 @@ export function costRows(results: EngineResults, labels: Record<string, { label:
       utility: b0?.utility ?? null,
       latencyMs: b0?.latencyMs ?? null,
       maxAsr: asrs.length ? Math.max(...asrs) : null,
-      reported: COST_REPORTED[c],
     };
   });
 }

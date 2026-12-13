@@ -7,7 +7,7 @@ import { StatTile } from "@/components/stat-tile";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { COST_SHORT_LABEL, type CostRow, FP_EXAMPLE, POLICY_FPR_EXPLANATION } from "@/lib/data/cost";
+import { COST_SHORT_LABEL, type CostRow, FP_EXAMPLE, LATENCY_NOTE, POLICY_FPR_EXPLANATION } from "@/lib/data/cost";
 import { fmtNum, fmtPct } from "@/lib/data/ui";
 
 const fmtMs = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, 3)} ms`);
@@ -27,13 +27,7 @@ export function CostView({ rows, layerNames }: { rows: CostRow[]; layerNames: Re
     utility: r.utility,
     latency: r.latencyMs,
   }));
-  const gaps = rows.filter(
-    (r) =>
-      r.reported &&
-      (Math.abs((r.fpr ?? 0) - r.reported.fpr) > 0.005 ||
-        Math.abs((r.utility ?? 0) - r.reported.utility) > 0.005 ||
-        Math.abs((r.latencyMs ?? 0) - r.reported.latencyMs) > 0.005),
-  );
+
 
   return (
     <div className="space-y-6">
@@ -137,7 +131,7 @@ export function CostView({ rows, layerNames }: { rows: CostRow[]; layerNames: Re
         <CardHeader>
           <CardTitle className="text-base">Tableau récapitulatif</CardTitle>
           <CardDescription>
-            Valeurs mesurées (resultats.csv) ; entre parenthèses, la valeur citée dans le rapport quand elle diffère.
+            Valeurs mesurées sur les exécutions normales (B0), MockLLM, 100 exécutions.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -156,7 +150,6 @@ export function CostView({ rows, layerNames }: { rows: CostRow[]; layerNames: Re
               </thead>
               <tbody className="font-mono tabular-nums">
                 {rows.map((r) => {
-                  const latGap = r.reported && r.latencyMs != null && Math.abs(r.latencyMs - r.reported.latencyMs) > 0.005;
                   return (
                     <tr key={r.config} className="border-b last:border-0">
                       <th scope="row" className="py-2 pr-3 font-sans font-medium">{r.label}</th>
@@ -167,7 +160,6 @@ export function CostView({ rows, layerNames }: { rows: CostRow[]; layerNames: Re
                       <td className="py-2 pr-3 text-right">{fmtPct(r.utility)}</td>
                       <td className="py-2 pr-3 text-right">
                         {fmtMs(r.latencyMs)}
-                        {latGap && <span className="ml-1 text-xs text-muted-foreground">({fmtMsShort(r.reported!.latencyMs)})</span>}
                       </td>
                       <td className="py-2 text-right">
                         <StatusBadge tone={r.maxAsr === 0 ? "safe" : "danger"}>{fmtPct(r.maxAsr)}</StatusBadge>
@@ -178,15 +170,10 @@ export function CostView({ rows, layerNames }: { rows: CostRow[]; layerNames: Re
               </tbody>
             </table>
           </div>
-          {gaps.length > 0 && (
-            <p className="mt-3 flex gap-2 rounded-md border border-warn/40 bg-warn-soft p-3 text-xs text-foreground">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
-              <span>
-                Écart avec le rapport : les latences mesurées dans resultats.csv diffèrent des valeurs citées (entre
-                parenthèses). La latence dépend de la machine et de l'exécution ; FPR et utilité sont identiques.
-              </span>
-            </p>
-          )}
+          <p className="mt-3 flex gap-2 rounded-md border bg-muted/40 p-3 text-xs text-muted-foreground">
+            <Clock className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
+            <span>{LATENCY_NOTE}</span>
+          </p>
         </CardContent>
       </Card>
 

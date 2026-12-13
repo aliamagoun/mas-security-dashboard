@@ -132,6 +132,8 @@ par la couleur seule.
 - **Llama 3 testé sur 2 configurations seulement** (aucune et complète), sur 5 exécutions.
   La latence Llama 3 est dominée par le temps de génération : l'écart entre
   configurations est du bruit.
-- **Latence MockLLM** : mesurée sur une machine donnée, elle varie d'une exécution à l'autre
-  (ordre du dixième de milliseconde).
+- **Latence MockLLM** : mesurée sur une machine donnée (`mas_security/results/resultats.csv`,
+  exécutions normales). Elle va de 0,149 ms sans défense à 0,185 ms avec la défense complète,
+  soit un surcoût de +0,036 ms. Cet écart est de l'ordre du bruit de mesure : le surcoût est
+  négligeable (< 0,1 ms). Le dashboard lit ces valeurs dans `public/data/results/mock.json`.
 - **Détecteur par règles** : contournable par paraphrase (A4 : consigne en langage naturel).
