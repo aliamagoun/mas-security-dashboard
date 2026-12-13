@@ -26,34 +26,25 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             <span className="flex min-w-0 flex-col">
               <span className="truncate text-sm font-medium">{item.label}</span>
               <span className="truncate text-xs text-muted-foreground">
-                {item.ready ? item.description : "Bientôt disponible"}
+                {item.description}
               </span>
             </span>
           </>
         );
         return (
           <li key={item.href}>
-            {item.ready ? (
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 transition-colors duration-150",
-                  "hover:bg-accent hover:text-accent-foreground",
-                  active && "border-primary bg-accent text-accent-foreground",
-                )}
-              >
-                {inner}
-              </Link>
-            ) : (
-              <span
-                aria-disabled="true"
-                className="flex items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 opacity-50"
-              >
-                {inner}
-              </span>
-            )}
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 transition-colors duration-150",
+                "hover:bg-accent hover:text-accent-foreground",
+                active && "border-primary bg-accent text-accent-foreground",
+              )}
+            >
+              {inner}
+            </Link>
           </li>
         );
       })}
@@ -63,7 +54,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 function Brand() {
   return (
-    <Link href="/replay" className="flex items-center gap-2.5 rounded-md px-1 py-1">
+    <Link href="/" className="flex items-center gap-2.5 rounded-md px-1 py-1">
       <span className="grid size-8 place-items-center rounded-md bg-primary/15 text-primary">
         <ShieldCheck className="size-5" aria-hidden />
       </span>

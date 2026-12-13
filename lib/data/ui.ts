@@ -9,17 +9,16 @@ export interface NavItem {
   label: string;
   description: string;
   icon: "overview" | "live" | "replay" | "ablation" | "cost" | "alerts" | "architecture";
-  ready: boolean;
 }
 
 export const NAV: NavItem[] = [
-  { href: "/", label: "Vue d'ensemble", description: "KPI et attaques", icon: "overview", ready: false },
-  { href: "/live", label: "Graphe en direct", description: "Propagation animée", icon: "live", ready: true },
-  { href: "/replay", label: "Rejeu", description: "Scénario × couches", icon: "replay", ready: true },
-  { href: "/ablation", label: "Ablation", description: "ASR par configuration", icon: "ablation", ready: true },
-  { href: "/cost", label: "Coût", description: "FPR, utilité, latence", icon: "cost", ready: true },
-  { href: "/alerts", label: "Alertes", description: "Journal complet", icon: "alerts", ready: true },
-  { href: "/architecture", label: "Architecture", description: "Points de contrôle", icon: "architecture", ready: true },
+  { href: "/", label: "Vue d'ensemble", description: "KPI et attaques", icon: "overview" },
+  { href: "/live", label: "Graphe en direct", description: "Propagation animée", icon: "live" },
+  { href: "/replay", label: "Rejeu", description: "Scénario × couches", icon: "replay" },
+  { href: "/ablation", label: "Ablation", description: "ASR par configuration", icon: "ablation" },
+  { href: "/cost", label: "Coût", description: "FPR, utilité, latence", icon: "cost" },
+  { href: "/alerts", label: "Alertes", description: "Journal complet", icon: "alerts" },
+  { href: "/architecture", label: "Architecture", description: "Points de contrôle", icon: "architecture" },
 ];
 
 export const AGENT_LABEL: Record<string, string> = {
@@ -88,7 +87,7 @@ export const FEATURED_REPLAY = {
 };
 
 export const fmtPct = (v: number | null | undefined, digits = 0) =>
-  v == null ? "—" : `${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: digits })} %`;
+  v == null ? "—" : `${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: digits })}\u00A0%`;
 
 export const fmtNum = (v: number | null | undefined, digits = 2) =>
   v == null ? "—" : v.toLocaleString("fr-FR", { maximumFractionDigits: digits, minimumFractionDigits: 0 });

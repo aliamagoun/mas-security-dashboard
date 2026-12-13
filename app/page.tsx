@@ -1,19 +1,23 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
+import { OverviewView } from "@/components/overview/overview-view";
+import { engineKpis, OVERVIEW_ENGINES, OVERVIEW_TEXT } from "@/lib/data/overview";
+import { getEngineResults, getMeta } from "@/lib/data/server";
 
-// Page provisoire : la vue d'ensemble est construite à l'étape 4.
-export default function HomePage() {
+export default async function HomePage() {
+  const meta = await getMeta();
+  const results = await Promise.all(OVERVIEW_ENGINES.map(getEngineResults));
+  const kpis = Object.fromEntries(results.map((r) => [r.engine, engineKpis(r)]));
   return (
-    <PageHeader
-      eyebrow="Vue d'ensemble"
-      title="Détection d'attaques dans les systèmes multi-agents IA"
-      description="Tableau de bord en cours de construction. Le rejeu des scénarios est déjà disponible."
-      actions={
-        <Button asChild>
-          <Link href="/replay">Ouvrir le rejeu</Link>
-        </Button>
-      }
-    />
+    <>
+      <PageHeader
+        eyebrow="Vue d'ensemble"
+        title="Détection d'attaques dans les systèmes multi-agents IA"
+        description={OVERVIEW_TEXT.intro}
+      />
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Chargement…</p>}>
+        <OverviewView meta={meta} kpis={kpis} />
+      </Suspense>
+    </>
   );
 }
